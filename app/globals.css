@@ -1,218 +1,320 @@
 @import "tailwindcss";
-@config "../tailwind.config.ts";
 
-:root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
-
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-
-  --primary: 240 5.9% 10%;
-  --primary-foreground: 0 0% 98%;
-
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 240 10% 3.9%;
-
-  --radius: 0.5rem;
-
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-  }
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Registrada para que o canvas do mural leia o valor já resolvido em px. */
+@property --tile {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
 
 @theme {
-  /* BLACK COLORS */
-  --color-black: #000;
-  --color-black-100: #000319;
-  --color-black-200: rgba(17, 25, 40, 0.75);
-  --color-black-300: rgba(255, 255, 255, 0.125);
+  /* Brasília à noite */
+  --color-night: #090c18;
+  --color-dusk: #111a3a;
+  --color-slate: #1b2547;
+  --color-cobalt: #2750dc;
+  --color-cobalt-deep: #1b3aa8;
+  --color-cobalt-night: #162a72;
+  --color-sky: #a9c4f5;
+  --color-moon: #eef1f8;
+  --color-ipe: #ffc02e;
 
-  /* WHITE COLORS */
-  --color-white: #fff;
-  --color-white-100: #bec1dd;
-  --color-white-200: #c1c2d3;
+  --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
 
-  /* BLUE COLOR */
-  --color-blue-100: #e4ecff;
-
-  /* PURPLE COLOR */
-  --color-purple: #cbacf9;
-
-  /* BORDER COLOR */
-  --color-border: hsl(var(--border));
-
-  /* INPUT COLOR */
-  --color-input: hsl(var(--input));
-
-  /* RING COLOR */
-  --color-ring: hsl(var(--ring));
-
-  /* BACKGROUND */
-  --color-background: hsl(var(--background));
-
-  /* FOREGROUND */
-  --color-foreground: hsl(var(--foreground));
-
-  /* PRIMARY */
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  /* SECONDARY */
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  /* MUTED */
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  /* ACCENT */
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  /* DESTRUCTIVE */
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  /* CARD */
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-
-  /* POPOVER */
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
+  --ease-tile: cubic-bezier(0.7, 0, 0.15, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
-  --animate-first: moveVertical 30s ease infinite;
-  --animate-second: moveInCircle 20s reverse infinite;
-  --animate-third: moveInCircle 40s linear infinite;
-  --animate-fourth: moveHorizontal 40s ease infinite;
-  --animate-fifth: moveInCircle 20s ease infinite;
-  --animate-scroll: scroll var(--animation-duration, 40s)
-    var(--animation-direction, forwards) linear infinite;
+:root {
+  --header: 4rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}
 
-  @keyframes spotlight {
-    0% {
-      opacity: 0;
-      transform: translate(-72%, -62%) scale(0.5);
-    }
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -40%) scale(1);
-    }
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: var(--header);
+    background: var(--color-night);
   }
 
-  @keyframes moveHorizontal {
-    0% {
-      transform: translateX(-50%) translateY(-10%);
-    }
-    50% {
-      transform: translateX(50%) translateY(10%);
-    }
-    100% {
-      transform: translateX(-50%) translateY(-10%);
-    }
+  body {
+    background: var(--color-night);
+    color: var(--color-moon);
+    font-family: var(--font-sans);
+    overflow-x: clip;
   }
 
-  @keyframes moveInCircle {
-    0% {
-      transform: rotate(0deg);
-    }
-    50% {
-      transform: rotate(180deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  @keyframes moveVertical {
-    0% {
-      transform: translateY(-50%);
-    }
-    50% {
-      transform: translateY(50%);
-    }
-    100% {
-      transform: translateY(-50%);
-    }
+  p {
+    text-wrap: pretty;
   }
 
-  @keyframes scroll {
-    to {
-      transform: translate(calc(-50% - 0.5rem));
-    }
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-ipe);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility shell {
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  width: 100%;
+  max-width: 100rem;
+}
+
+@utility display {
+  font-size: clamp(2.75rem, 7.2vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+
+/* Sublinhado que se redesenha no hover. */
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px
+    no-repeat;
+  padding-bottom: 0.15em;
+  transition: background-size 0.45s var(--ease-tile);
+
+  &:hover {
+    background-size: 0 1.5px;
+    background-position: 100% 100%;
   }
 }
 
-@layer utilities {
-  .heading {
-    @apply font-bold text-4xl md:text-5xl text-center;
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  font-weight: 500;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+/* ---------------------------------------------------------------- Hero */
+
+.rise {
+  display: block;
+}
+
+.mural-frame {
+  container-type: inline-size;
+}
+
+.hero {
+  --tile: calc(100cqw / 4);
+}
+
+.hero-title {
+  font-size: 9.6cqw;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+
+.hero-mural {
+  height: calc(var(--tile) * 4);
+}
+
+@media (min-width: 40rem) {
+  .hero {
+    --tile: calc(100cqw / 8);
   }
 }
 
-* {
-  scroll-behavior: smooth;
+@media (min-width: 64rem) {
+  .hero {
+    --tile: calc(100cqw / 12);
+    position: relative;
+    height: max(
+      var(--tile) * 5,
+      round(nearest, 100svh - var(--header), var(--tile))
+    );
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 1;
+    width: calc(var(--tile) * 8);
+    height: calc(100% - var(--tile));
+  }
+
+  .hero-title {
+    font-size: min(6.5cqw, 12svh);
+  }
+
+  .hero-mural {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
 }
 
-body {
-  font-family: var(--font-inter);
+.closing-mural {
+  --tile: calc(100cqw / 4);
+  height: calc(var(--tile) * 3);
+}
+
+@media (min-width: 40rem) {
+  .closing-mural {
+    --tile: calc(100cqw / 8);
+  }
+}
+
+@media (min-width: 64rem) {
+  .closing-mural {
+    --tile: calc(100cqw / 12);
+  }
+}
+
+/* ------------------------------------------------- Linha do tempo */
+
+.chart {
+  --row: 3.5rem;
+}
+
+.chart-bar {
+  left: calc(var(--from) * 100%);
+  width: calc(var(--span) * 100%);
+}
+
+.chart-year {
+  left: calc(var(--from) * 100%);
+}
+
+/* ------------------------------------------------------- Projetos */
+
+@media (min-width: 64rem) and (min-height: 42rem) {
+  .project {
+    position: sticky;
+    top: calc(var(--header) + var(--i) * 1rem + 1rem);
+  }
+
+  /* Foco por teclado em um painel coberto traz o painel para a frente. */
+  .project:has(:focus-visible) {
+    z-index: 1;
+  }
+}
+
+/* --------------------------------------------------------- Movimento */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .rise {
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+  }
+
+  .rise > span {
+    display: block;
+    animation: rise 1s var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+  }
+
+  .fade {
+    animation: fade 0.9s var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 350ms);
+  }
+
+  /* Sem suporte a view(), tudo aparece parado e legível. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .word {
+      animation: ink linear both;
+      animation-timeline: --statement;
+      animation-range: entry calc(20% + var(--p) * 60%)
+        entry calc(45% + var(--p) * 60%);
+    }
+
+    .statement {
+      view-timeline: --statement;
+    }
+
+    .chart {
+      view-timeline: --chart;
+    }
+
+    .chart-bar {
+      animation: draw linear both;
+      animation-timeline: --chart;
+      animation-range: entry calc(20% + var(--from) * 45%)
+        entry calc(60% + var(--from) * 45%);
+    }
+
+    .shot {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+@keyframes ink {
+  from {
+    opacity: 0.18;
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes unveil {
+  from {
+    clip-path: inset(18% 0 0 18%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
